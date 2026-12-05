@@ -1,30 +1,39 @@
-# Draft PR: Research scaffold and reproducibility status
+# PR #1 — SU(2) off-shell vector polarization and selected five-point current baselines
 
 ## Scope
 
-This draft establishes the research question, minimal SU(2)-Higgs model, literature map, and acceptance protocol for the study of off-shell vector currents and unstable-vector spin decomposition.
+This draft preserves the initial SU(2) Yang-Mills-Higgs theory snapshot and adds six hash-locked tree-level sub-baselines for the selected reduced channel `f fbar | W*(q) h h`.
 
-## Local research snapshot
+The baseline defines the off-shell transverse/longitudinal projectors, records their contractions and sum identity, and checks the local W-Goldstone-Higgs vertex contraction. It also records the algebraic current ambiguity `J^mu -> J^mu + (q^2-m^2) K^mu` and the corresponding pole-residue invariance.
 
-The local snapshot at commit a48377c055ce4929d67c4d996ab16f844458eb7a contains 48 tracked files, including derivations, scripts, tests, runtime records, native outputs, and a corrected SHA-256 manifest.
+## Selected-channel five-point work
 
-Local validation on 2026-11-23:
-- 4/4 unit tests passed.
-- Symbolic projector identities passed.
-- Numerical projector identity regression passed at 100, 1,000, and 10,000 samples; threshold 5e-11.
-- Local cubic W-Goldstone-Higgs vertex benchmark passed.
-- Off-shell pole-residue ambiguity regression passed.
+| Sub-baseline | Primary | Holdout | Reported maximum error |
+|---|---:|---:|---:|
+| Fermion-pair shift | 8 | 12 | 5.33e-16 / 5.07e-16 |
+| Fixed-q Higgs-pair boundary | 8 | 12 | 1.68e-11 / 1.38e-11 |
+| Higgs pole residue | 8 | 12 | 3.08e-16 / 5.55e-16 |
+| Sewn conserved sources | 8 | 12 | 4.00e-16 / 3.62e-16 |
+| Vector pole residue | 8 | 12 | 3.53e-16 / 3.08e-16 |
+| Yukawa source | 8 | 12 | 6.02e-16 / 4.77e-16 |
 
-The numeric scan is an algebraic identity regression, not a physical phase-space convergence study. The cubic-vertex benchmark is not a complete five-point ST validation.
+The fixed-q Higgs-pair-shift baseline contains the complete tree-level Lagrangian graph census for this selected reduced channel and its nonzero large-shift boundary. The fermion-pair shift is a complementary shift calculation. The pole and source sub-baselines test the corresponding factorization and source-sewing structures.
 
-## Explicitly open
+Each sub-baseline retains its source script, primary result JSON, holdout result JSON and SHA-256 manifest. All six scripts and twelve result JSON files have been checked against those manifests.
 
-- Complete five-point Feynman amplitude and all factorization residues.
-- Classification of allowed local K^mu shifts.
-- Independent on-shell-recursive derivation of the five-point current relation.
-- Loop-level and complex-pole extension.
-- Independent GitHub Actions rerun.
+## Current open research questions
 
-## Remote synchronization status
+- Classify the full allowed local `K^mu` basis for the selected current.
+- Extend the calculation to the complete set of relevant five-point channels.
+- Establish the boundary polynomial across all shifts and factorization channels.
+- Derive a Lagrangian-independent on-shell recursion and compare it with the Lagrangian graph census.
+- Verify the complete five-point Slavnov-Taylor identity across the full channel set.
+- Extend to loop-level or complex-pole observables.
 
-This PR is intentionally Draft. The remote branch currently contains the scaffold and review metadata, not the full 48-file local source tree. Do not merge this PR as a complete reproducibility release. The full local Git bundle is available in the originating ChatGPT conversation; its SHA-256 is recorded in provenance/remote-sync.md.
+The selected-channel tree-level calculation is a completed checkpoint. It is not yet an all-channel five-point current or a complete on-shell-recursive construction.
+
+## Reproducibility and merge status
+
+The original local snapshot contains 48 tracked files; the public nested derivative retains 35 and records the omitted/replaced files. The six five-point sub-baselines carry their own primary/holdout provenance and SHA-256 manifests. The original local Git bundle remains the authority for the complete original history.
+
+PR remains Draft. No GitHub Actions workflow run is currently recorded for the PR head. This description and the per-baseline result records distinguish local numerical validation from CI.
