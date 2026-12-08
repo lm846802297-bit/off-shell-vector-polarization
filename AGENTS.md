@@ -18,7 +18,7 @@ Before substantial work:
 
 ## Task-level central standards provenance
 
-For every substantive task, create a machine-readable record at `research/standards-provenance/tasks/<task-id>.json` using the central Standards Adoption schema. Bind the exact standards-lock and finalized task-brief bytes by SHA-256; record the locked central commit, only the profiles actually applied, project-local extensions, and predeclared acceptance criteria. For numerical runs, repeat the same provenance in `run_manifest.extensions.standards_provenance`. The `.github/workflows/standards-adoption-validation.yml` workflow validates the lock and any task/run provenance records. A lock file alone does not prove task-level application.
+For every substantive task, create a machine-readable record at `research/standards-provenance/tasks/<task-id>.json` using the central Standards Adoption schema. Bind the exact standards-lock and finalized task-brief bytes by SHA-256; record the locked central commit, only the profiles actually applied, project-local extensions, and predeclared acceptance criteria. For numerical runs, repeat the same provenance in `run_manifest.extensions.standards_provenance`. Central CI uses `.central-ci.json` to validate the lock and any task/run provenance records. A lock file alone does not prove task-level application.
 
 ## 2. Project-specific theory conventions
 
