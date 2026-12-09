@@ -19,4 +19,4 @@ Archive origins: public off-shell-vector-polarization commit b4a2765d85b92f909b1
 
 The original 30-tree script was replayed locally on Windows: 36 fixtures passed. Maximum scaled spurious residue 4.6373e-10, physical-residue discrepancy 4.2563e-10. The result is stored separately from the unchanged Linux archive.
 
-The two upstream manifests and their complete checksum lists are preserved byte-for-byte for provenance; paths in those copies refer to the pinned upstream tree, not this directory. The local provenance records refer to files relative to this directory.
+The two upstream manifests and their complete checksum lists are preserved byte-for-byte for provenance; paths in those copies refer to the pinned upstream tree, not this directory. The upstream unitary manifest is stored as `provenance/su2-unitary-upstream-run.json` so current-tree CI does not apply this historical record to a different lock. The local provenance records refer to files relative to this directory.
