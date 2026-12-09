@@ -1,0 +1,26 @@
+{
+  "scope": "Independent local rerun; fresh one-fixture equal-mass SU(2) only",
+  "upstream_commit": "b4a2765d85b92f909b13ceebbbe15eccc7b87174",
+  "source": {
+    "path": "numerical/su2_precision_sweep.py",
+    "sha256": "02f89ff8346aee2bb672d89932455cd7ac0377be4ab67dbfa63ca3a07f628267"
+  },
+  "output": {
+    "path": "data/su2_precision_sweep.json",
+    "sha256": "981fd351d4f1ce2a39a366b05a55bf8d82972d95a9b6e25f6086cec9e84c651e"
+  },
+  "command": "OPENBLAS_NUM_THREADS=1 python numerical/su2_precision_sweep.py > data/su2_precision_sweep.json",
+  "decimal_digits": [
+    17,
+    40,
+    65
+  ],
+  "xi": "1.7",
+  "contour_nodes": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "note": "The analytic fixture is executable in the source and printed in the raw output. No claim of a 52-tree rerun."
+}

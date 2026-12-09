@@ -1,0 +1,23 @@
+{
+  "record_type": "task_provenance",
+  "provenance_version": "1.0.0",
+  "task_id": "20261209-five-point-su2-archive",
+  "repository": "lm846802297-bit/off-shell-vector-polarization",
+  "task_brief_path": "research-baselines/five-point-su2-reproducibility/ARCHIVE_BRIEF.md",
+  "task_brief_sha256": "9ff3c4a0b2259486ef1dd83953ddb040ddf9f3474d183144ad2ad953d69d86bb",
+  "central_repository": "lm846802297-bit/high-energy-theory-research",
+  "central_commit_sha": "14155487afc075d301fa7f6cf452c7bff137e869",
+  "lock_file_path": "research/standards-lock.yaml",
+  "lock_file_sha256": "d906f1afc583e6e896236fef1da185bd83a219df63fb1fc8a115cf9517de78bf",
+  "applied_profiles": [
+    "task-handoff",
+    "calculation-result-archive",
+    "git-review-and-merge"
+  ],
+  "project_extensions": [],
+  "acceptance_criteria": [
+    "Retain byte-identical sources and outputs for the selected equal-mass materials",
+    "Keep provenance for upstream results and local reruns distinct",
+    "Exclude editorial files and do not present the archive as 52-tree electroweak reproduction"
+  ]
+}
