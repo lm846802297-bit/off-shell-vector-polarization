@@ -49,13 +49,12 @@ New substantial runs use central RCRPS v1.0.1, including the complete 14-field e
 
 ## 4. Remote synchronization and archival boundary
 
-The current public remote repository is not yet a complete reproducibility release. PR #1 records that the authoritative local snapshot has 48 tracked files at local commit `a48377c055ce4929d67c4d996ab16f844458eb7a`, while the remote research branch is only a partial scaffold.
+The public initial-tree baseline is a scoped derivative of the 48-file local snapshot; it retains 35 files and documents the 13 omissions or replacements in its manifest. The original bundle remains authoritative for complete-source and history claims.
 
-- Treat the local Git bundle and its original history as authoritative until full import and verification are completed.
-- Do not infer content identity from filenames, file counts, or a PR description.
-- Before claiming synchronization complete, import the complete snapshot, verify every expected path and SHA-256 against the original manifest, fetch the remote tree back, and verify all hashes again.
-- Preserve the original local commit identities where the Git bundle permits; do not describe GitHub API-created scaffold commits as equivalent to the original history.
-- Keep this governance PR separate from the source-import/reproducibility PR. Do not merge PR #1 as a complete reproducibility release while its own stated synchronization acceptance criteria remain unmet.
+- Verify the intended paths and SHA-256 values of published baselines before claiming archive completeness.
+- Do not claim that the public derivative is a full-source import or that it reproduces original local Git history.
+- Keep historical manifests and authoring/runtime claims distinct from current validation and from the 52-tree electroweak calculation.
+
 
 ## 5. Git and reporting
 
