@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "profile": "standards-adoption",
+  "timeout_minutes": 30,
+  "steps": [
+    {
+      "name": "Install pinned standards validator dependencies",
+      "run": "python -m pip install --user --disable-pip-version-check \"jsonschema[format]==4.26.0\" \"PyYAML==6.0.2\"",
+      "timeout_minutes": 5
+    },
+    {
+      "name": "Fetch exact central validator and standards commits",
+      "run": "set -euo pipefail\nroot=\"$PWD\"\nvalidator_sha=\"db503f0eb579bdbcac702e44237a6610c34690e7\"\nstandards_sha=\"$(python -c 'import yaml; print(yaml.safe_load(open(\"research/standards-lock.yaml\", encoding=\"utf-8\"))[\"source_commit\"])')\"\nvalidator_dir=\"$TMPDIR/central-validator\"\nstandards_dir=\"$TMPDIR/central-standards\"\ngit init -q \"$validator_dir\"\ngit -C \"$validator_dir\" remote add origin https://github.com/lm846802297-bit/high-energy-theory-research.git\ngit -C \"$validator_dir\" fetch --no-tags --depth=1 origin \"$validator_sha\"\ngit -C \"$validator_dir\" checkout --detach -q FETCH_HEAD\ntest \"$(git -C \"$validator_dir\" rev-parse HEAD)\" = \"$validator_sha\"\ngit init -q \"$standards_dir\"\ngit -C \"$standards_dir\" remote add origin https://github.com/lm846802297-bit/high-energy-theory-research.git\ngit -C \"$standards_dir\" fetch --no-tags --depth=1 origin \"$standards_sha\"\ngit -C \"$standards_dir\" checkout --detach -q FETCH_HEAD\ntest \"$(git -C \"$standards_dir\" rev-parse HEAD)\" = \"$standards_sha\"\nprintf 'validator_sha=%s\\nstandards_sha=%s\\n' \"$validator_sha\" \"$standards_sha\"",
+      "timeout_minutes": 5
+    },
+    {
+      "name": "Validate standards lock, task provenance, reports, and run manifests",
+      "run": "set -euo pipefail\npython - <<'PY'\nimport json\nimport os\nimport subprocess\nimport sys\nfrom pathlib import Path\n\nroot = Path.cwd().resolve()\ntmp = Path(os.environ[\"TMPDIR\"])\nvalidator = tmp / \"central-validator\" / \"docs/schemas/validate_standards_adoption.py\"\ncentral = tmp / \"central-standards\"\nlock = root / \"research/standards-lock.yaml\"\n\ndef validate(extra):\n    command = [\n        sys.executable, str(validator),\n        \"--repo-root\", str(root),\n        \"--central-root\", str(central),\n        \"--require-central-commit\",\n        \"--lock\", str(lock),\n        *extra,\n    ]\n    subprocess.run(command, cwd=root, check=True)\n\nvalidate([])\n\ntask_dir = root / \"research/standards-provenance/tasks\"\nif task_dir.is_dir():\n    for task in sorted(task_dir.glob(\"*.json\")):\n        extra = [\"--task-provenance\", str(task)]\n        report = root / \"research/standards-provenance/reports\" / task.name\n        if report.is_file():\n            extra.extend([\"--report\", str(report)])\n        validate(extra)\n\nignored = {\".git\", \".venv\", \"node_modules\", \"__pycache__\"}\nfor manifest_path in root.rglob(\"run_manifest.json\"):\n    if ignored.intersection(manifest_path.parts):\n        continue\n    try:\n        record = json.loads(manifest_path.read_text(encoding=\"utf-8\"))\n    except (OSError, json.JSONDecodeError):\n        continue\n    if record.get(\"extensions\", {}).get(\"standards_provenance\") is not None:\n        validate([\"--run-manifest\", str(manifest_path)])\n\nprint(\"Central standards lock, task provenance, reports, and run manifests: PASS\")\nPY",
+      "timeout_minutes": 20
+    }
+  ],
+  "artifacts": []
+}

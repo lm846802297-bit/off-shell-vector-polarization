@@ -1,0 +1,16 @@
+{
+  "scope": "Windows replay of the pinned 30-tree SU(2) archive. Not the 52-tree electroweak calculation.",
+  "upstream_commit": "b4a2765d85b92f909b13ceebbbe15eccc7b87174",
+  "command": "OPENBLAS_NUM_THREADS=1 python numerical/su2_reference/rxigauge_check.py",
+  "python": "3.14.7",
+  "numpy": "2.5.4",
+  "fixture_count": 36,
+  "worst_scaled": {
+    "amplitude": 2.3514835840857504E-14,
+    "boundary": 3.090800197100773E-15,
+    "spurious": 4.6373137899200123E-10,
+    "physical_residue": 4.2562558275998057E-10
+  },
+  "output": "data/su2_reference/rxi-local-windows-replay.json",
+  "sha256": "df6593527e4fd1556849dfd66afecfa10a5978bfd488d9fac9c68bcdd03946ec"
+}

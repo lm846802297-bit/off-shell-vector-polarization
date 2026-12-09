@@ -1,0 +1,23 @@
+{
+  "record_type": "task_provenance",
+  "provenance_version": "1.0.0",
+  "task_id": "20261209-initial-su2-pr1-review",
+  "repository": "lm846802297-bit/off-shell-vector-polarization",
+  "task_brief_path": "provenance/20261209-initial-su2-pr1-review.md",
+  "task_brief_sha256": "b1b0126144c96d8010434d4efdb037014c0e4924aeda06d0e8704ff1ea04fe93",
+  "central_repository": "lm846802297-bit/high-energy-theory-research",
+  "central_commit_sha": "14155487afc075d301fa7f6cf452c7bff137e869",
+  "lock_file_path": "research/standards-lock.yaml",
+  "lock_file_sha256": "d906f1afc583e6e896236fef1da185bd83a219df63fb1fc8a115cf9517de78bf",
+  "applied_profiles": [
+    "task-handoff",
+    "calculation-result-archive",
+    "git-review-and-merge"
+  ],
+  "project_extensions": [],
+  "acceptance_criteria": [
+    "Verify historical archive fingerprints and rerun the primary and holdout cases",
+    "Resolve README without replacing current manuscript, CI or archive",
+    "Integrate only the public derivative"
+  ]
+}

@@ -1,0 +1,30 @@
+lock_version: 1
+
+central_repository: lm846802297-bit/high-energy-theory-research
+standards_release: null
+source_commit: "14155487afc075d301fa7f6cf452c7bff137e869"
+
+adopted_at: "2026-11-23"
+adoption_pr: "https://github.com/lm846802297-bit/off-shell-vector-polarization/pull/4"
+
+adopted_profiles:
+  - core-governance
+  - research-compute
+  - task-handoff
+  - scientific-diff
+  - research-quality-gate
+  - calculation-result-archive
+  - rcrps-v1.0.1
+  - git-review-and-merge
+  - document-review
+  - generated-figure-and-report
+
+local_extensions:
+  - path: "AGENTS.md"
+    scope: "Off-shell current definitions, gauge/BRST conventions, Slavnov-Taylor identities, pole residues, polarization density matrices, and project-specific acceptance rules"
+  - path: "README.md"
+    scope: "Research scope, project navigation, and reproducibility/synchronization status"
+  - path: "research/"
+    scope: "Current project research records and the standards lock; future theory, baseline, and provenance records remain project-local"
+
+deviations: []

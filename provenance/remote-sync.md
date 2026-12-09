@@ -1,3 +1,11 @@
+# Public derivative scope
+
+PR #1 integrates the published initial-tree derivative and six selected-channel
+sub-baselines, not the original 48-file source release. No withheld file or
+original bundle is imported by this integration. The dated synchronization
+record below describes the previous draft state, not current main.
+
+
 # Remote synchronization record
 
 Repository: https://github.com/lm846802297-bit/off-shell-vector-polarization

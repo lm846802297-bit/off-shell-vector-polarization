@@ -1,0 +1,2 @@
+check_sewn_sources_portable.py -text
+portable-validation/windows-*.json -text

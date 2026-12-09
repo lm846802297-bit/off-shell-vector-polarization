@@ -1,28 +1,18 @@
 # Off-Shell Vector Polarization
 
-Research repository on gauge-invariant spin decomposition of unstable vector resonances and off-shell currents in spontaneously broken gauge theories.
+Research repository for gauge-invariant spin decomposition of unstable vector resonances and off-shell currents in spontaneously broken gauge theories. The initial model is the tree-level minimal SU(2) Yang–Mills–Higgs theory.
 
-**Initial scope:** the tree-level five-point current in the minimal spontaneously broken SU(2) Yang-Mills-Higgs model, followed by complex-pole spin residues and polarization density matrices.
+## Research baselines
 
-## Current research questions
+- [Initial SU(2) tree-level snapshot](research-baselines/su2-initial-tree/README.md): model and conventions, off-shell projector identities, current-redefinition ambiguity, and the local W–Goldstone–Higgs contraction check.
+- Selected reduced-channel five-point checks: [fermion-pair shift](research-baselines/su2-fivepoint-fermion-shift/README.md), [fixed-q boundary](research-baselines/su2-fivepoint-fixedq-boundary/README.md), [Higgs pole](research-baselines/su2-fivepoint-higgs-pole/README.md), [conserved sources](research-baselines/su2-fivepoint-sewn-sources/README.md), [vector pole](research-baselines/su2-fivepoint-vector-pole/README.md), and [Yukawa source](research-baselines/su2-fivepoint-yukawa-source/README.md).
+- [Equal-mass charged five-point reproducibility](research-baselines/five-point-su2-reproducibility/README.md): 18-/30-tree archives, a Windows replay, and an independent precision checkpoint.
+- [Five-point boundary manuscript sources](manuscript/five-point-boundary/): the manuscript and figure are separate from the research baselines.
 
-1. Can the three-point off-shell current relation be extended to five-point and higher-point currents directly from on-shell constructibility?
-2. What factorization, large-shift, and locality assumptions are needed to exclude a local boundary term?
-3. How should spin-resolved residues be defined for mixed vector fields at a complex pole?
-4. How should a physical pole density matrix be combined with a non-resonant off-shell current and its interference?
+The initial snapshot is a public derivative, not a byte-for-byte import of the original 48-file local repository. The checked reduced channels do not establish an all-channel five-point Slavnov–Taylor identity, and are not the 52-tree split-mass electroweak calculation. See the [synchronization record](provenance/remote-sync.md) and the [research roadmap](docs/roadmap.md).
 
-## Current status
+## Shared research standards
 
-- The off-shell projector identities from Ke, Liu, and Mahbub, arXiv:2611.13096v1, have been checked symbolically and numerically in the local research snapshot.
-- The local ambiguity J^mu -> J^mu + (q^2-m^2)K^mu is derived: the pole residue is unchanged while regular/contact terms shift.
-- A tree-level BRST/Slavnov-Taylor benchmark and a local cubic-vertex check are recorded.
-- The complete five-point Feynman amplitude and independent on-shell-recursive derivation are **not yet complete**.
-- No loop-level or complex-pole result is claimed.
+The shared standards revision is pinned in [research/standards-lock.yaml](research/standards-lock.yaml). See the [Central Research Standards Index](https://github.com/lm846802297-bit/high-energy-theory-research/blob/14155487afc075d301fa7f6cf452c7bff137e869/docs/governance/CENTRAL_STANDARDS_INDEX.md). Off-shell current, BRST/Slavnov–Taylor, complex-pole residue, and polarization-density-matrix conventions remain project-specific.
 
-## Reproducibility and governance
-
-The local snapshot records runtime/hardware, source and input hashes, native outputs, and a corrected SHA-256 manifest. Its numerical scan is an algebraic identity regression, not a physical phase-space convergence study.
-
-The main branch is reserved for reviewed research results. All new work enters main through a pull request. See STATUS, PR_DESCRIPTION, and provenance/remote-sync.md.
-
-**Remote synchronization:** this public GitHub repository currently contains the research scaffold and review metadata. The complete 48-file local snapshot and its original Git history have not yet been imported into the remote tree. Do not merge the current draft PR as a complete source release.
+Keep main reviewed and reproducible. Preserve exact source versions, input hashes, runtime, parameters, and native outputs. Require independent physical evidence before promoting a result beyond the tested scope.
